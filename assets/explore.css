@@ -1,0 +1,551 @@
+/* ===== Google Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@600&display=swap');
+
+/* ===== Reset ===== */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  background: url("explore1.jpg") no-repeat center center fixed;
+  background-size: cover;
+  color: #333;
+}
+
+/* ===== Header ===== */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 40px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.logo img {
+  height: 95px;
+  transition: 0.3s;
+}
+
+.logo img:hover {
+  transform: scale(1.07);
+}
+
+/* ===== Navigation ===== */
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 28px;
+}
+
+nav a {
+  color: #1c2a39;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  position: relative;
+  transition: 0.3s;
+}
+
+nav a:hover,
+nav a.active {
+  color: #d4af37;
+}
+
+/* underline */
+nav a::after {
+  content: "";
+  width: 0%;
+  height: 2px;
+  background: #d4af37;
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+
+/* Hero */
+.explore-hero {
+  text-align: center;
+  padding: 80px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.explore-hero::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 126, 95, 0.3),
+    rgba(38, 162, 211, 0.3)
+  );
+  animation: gradientMove 8s infinite alternate;
+  z-index: -1;
+}
+
+@keyframes gradientMove {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+.explore-hero h1 {
+  font-size: 3em;
+  text-shadow: 0 0 15px rgba(0, 0, 0, 0.9);
+  color: white;
+}
+
+.explore-hero p {
+  font-size: 1.3em;
+  margin-top: 15px;
+  line-height: 1.9;
+  color: white;
+}
+
+/* Timeline */
+.timeline {
+  padding: 60px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.timeline h2 {
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+  color: white;
+}
+
+.timeline-container {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.timeline-container::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #ffcc00;
+}
+
+.timeline-item {
+  color: black;
+  position: relative;
+  width: 45%;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.timeline-item:nth-child(odd) {
+  left: 0;
+  background: linear-gradient(to right, #26a2d3, #bcdfdc);
+}
+
+.timeline-item:nth-child(even) {
+  left: 55%;
+  background: linear-gradient(to right, #ff7e5f, #f0b689);
+}
+
+/* Achievements */
+.achievements {
+  padding: 60px 20px 0;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+  color: white;
+}
+
+.achievements h2 {
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+}
+
+.achievements-grid {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Card container */
+.card {
+  perspective: 1000px;
+  flex: 1 1 250px;
+  max-width: 280px;
+  margin: 30px;
+  position: relative;
+  
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  z-index: 0;
+}
+
+.card:hover .card-inner {
+  transform: rotateY(180deg);
+  z-index: 10;
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.card-front {
+  background: linear-gradient(to right, #fd6742, #ffab6a);
+  color: black;
+}
+
+.card-back {
+  background: rgba(125, 214, 173, 0.85);
+  transform: rotateY(180deg);
+  color: black;
+}
+
+/* Gallery */
+.gallery {
+  padding: 60px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+}
+
+.gallery h2 {
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+  color: white;
+}
+
+.gallery-grid {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  flex: 1 1 250px;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.1);
+}
+
+.caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 10px;
+  text-align: center;
+  font-size: 1.1em;
+  transform: translateY(100%);
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover .caption {
+  transform: translateY(0);
+}
+
+/* Facilities */ .facilities { padding: 40px; background: rgba(0,0,0,0.6); text-align: center; } .facilities h2 { font-size: 2.2em; margin-bottom: 30px; text-shadow: 0 0 8px rgba(0, 0, 0, 0.7); color: white;} 
+.facilities-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 70px; /* increased spacing between boxes */ max-width: 1200px; margin: 0 auto; } /* Facility flip card */ 
+.facility { perspective: 1000px; min-height: 220px; /* match card height to image */ position: relative; padding: 0; /* remove padding so card = image */ } 
+.facility .card-inner { width: 100%; height: 100%; transition: transform 0.8s; transform-style: preserve-3d; } 
+.facility:hover .card-inner { transform: rotateY(180deg); } 
+.facility .card-front, .facility .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 0; /* no padding around faces */ } 
+.facility .card-front {
+  background: skyblue;
+  color: black;
+  font-size: 1.1em;
+  box-shadow: 0 0 12px rgba(0,0,0,0.8);
+
+  display: flex;
+  flex-direction: column;   /* stack emoji & text vertically */
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.facility .card-back { transform: rotateY(180deg); background: none; /* remove black background */ box-shadow: 0 0 12px rgba(0,0,0,0.8); /* keep a neat black shadow */ padding: 0; /* remove padding so image fills */ overflow: hidden; } .facility .card-back img { width: 100%; height: 100%; object-fit: cover; /* ensures full image fits */ border-radius: 8px; display: block; /* prevents unwanted gaps */ }
+.facility .card-front span {
+  display: block;
+  font-size: 45px;        /* BIG emoji */
+  margin-bottom: 15px;
+}
+
+/* Testimonials */
+.testimonials {
+  padding: 60px 20px;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+  color: white;
+}
+
+.testimonials h2 {
+  font-size: 2.2em;
+  margin-bottom: 30px;
+  text-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+  
+}
+
+.testimonial {
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 1.2em;
+  background: rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 12px rgba(0, 0, 0, 0.6);
+}
+
+.testimonial span {
+  display: block;
+  margin-top: 10px;
+  font-style: italic;
+  color: #ffcc00;
+}
+
+/* CTA */
+.cta {
+  padding: 80px 5px;
+  background: rgba(0, 0, 0, 0.6);
+  text-align: center;
+  color: white;
+}
+
+.cta h2 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  text-shadow: 0 0 12px rgba(0, 0, 0, 0.9);
+}
+
+.cta p {
+  font-size: 1.3em;
+  margin-bottom: 30px;
+}
+
+.cta-btn {
+  display: inline-block;
+  padding: 15px 30px;
+  background: #ff6600;
+  color: #fff;
+  font-size: 1.2em;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: background 0.3s ease;
+}
+
+.cta-btn:hover {
+  background: #cc5200;
+}
+
+/* FOOTER */
+footer{
+background:black;
+text-align:center;
+padding:20px;
+margin-top:0px;
+color: white;
+}
+
+
+#logo-splash {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Attractive gradient background */
+  background: linear-gradient(135deg, #fdfcfb, #e2d1c3, #d4af37, #004080);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 0.5s ease;
+  background-size: 400% 400%;
+  animation: gradientShift 12s ease infinite;
+}
+
+/* Smooth gradient animation */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+
+#logo-splash.hide {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loader img {
+  width: 200px;
+  position: absolute;
+  z-index: 2;
+}
+
+.circle {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.circle circle {
+  fill: none;
+  stroke: #4e6d91; /* line color */
+  stroke-width: 8;
+  stroke-dasharray: 502; /* circumference of circle (2πr) */
+  stroke-dashoffset: 502; /* hidden at start */
+  animation: drawCircle 1s linear forwards;
+}
+
+@keyframes drawCircle {
+  to {
+    stroke-dashoffset: 0; /* line fully drawn */
+  }
+}
+
+
+@media (max-width: 768px) {
+  /* Header stacks */
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  /* Hero text smaller */
+  .explore-hero h1 {
+    font-size: 2em;
+    line-height: 1.3;
+  }
+
+  .explore-hero p {
+    font-size: 1em;
+    line-height: 1.5;
+    padding: 0 10px;
+  }
+
+  /* Timeline items stack vertically */
+  .timeline-container::before {
+    display: none;
+  }
+
+  .timeline-item {
+    width: 100%;
+    left: 0 !important;
+    margin: 15px 0;
+  }
+
+  /* Achievements cards stack */
+  .achievements-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Gallery items stack */
+  .gallery-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Facilities stack */
+  .facilities-grid {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* Testimonials narrower */
+  .testimonial {
+    font-size: 1em;
+    padding: 15px;
+  }
+
+  /* Call to Action spacing */
+  .cta {
+    padding: 50px 10px;
+  }
+
+  .cta h2 {
+    font-size: 2em;
+  }
+
+  .cta p {
+    font-size: 1.1em;
+  }
+
+  .cta-btn {
+    font-size: 1em;
+    padding: 12px 24px;
+  }
+}
